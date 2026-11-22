@@ -25,7 +25,7 @@ Anti-venom and antifire also warn once when they actually run out, even if you'r
 
 ### Settings worth knowing
 
-- Remind again every: turn this on if you want repeat warnings. It stops after 5. 0 means one warning only.
+- Remind again every: turn this on if you want repeat warnings. 0 means one warning only. It stops after 5 by default, change that with Stop after in Advanced.
 - Wait after big stat drop (in Advanced, 6 seconds by default): after a brew or nectar knocks your boosts down, it gives you a few seconds to repot before warning. 0 turns it off.
 - Match my weapon (off by default): combat boosts only warn for the style you're using. The rest wait until you swap.
 - Brighten dark potions (on by default): makes dark pots like anti-venom and overload easier to see.
@@ -34,6 +34,6 @@ Anti-venom and antifire also warn once when they actually run out, even if you'r
 - Every pot has its own sound, like a snake hiss for anti-venom and dragon breath for antifire. You can pick a different one, use your own .wav, or turn it off for glow only. Volume 0 mutes everything.
 - The glow uses the pot's actual color, or you can pick your own. Right-click Color and pick Reset to go back.
 
-There's also a Pot Alert tab in the sidebar where you can test any pot's warning and add your own sounds.
+There's also a Pot Alert tab in the sidebar where you can test any pot's warning and add your own sounds. You can hide it with Show sidebar tab in Advanced.
 
 Found a bug or have an idea? Hit Report an issue at the top of this page.

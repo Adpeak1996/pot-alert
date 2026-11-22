@@ -73,10 +73,25 @@ public interface PotAlertConfig extends Config
 		return 8;
 	}
 
+	@Range(min = 1, max = 20)
+	@ConfigItem(keyName = "reminderCount", name = "Stop after",
+		description = "How many reminders to play when Remind again every is on, before going quiet until you drink", section = advancedSection, position = 4)
+	default int reminderCount()
+	{
+		return 5;
+	}
+
+	@ConfigItem(keyName = "showSidebar", name = "Show sidebar tab",
+		description = "Show the Pot Alert tab on the RuneLite sidebar. Turn it back on here anytime", section = advancedSection, position = 5)
+	default boolean showSidebar()
+	{
+		return true;
+	}
+
 	@Range(min = 0, max = 300)
 	@Units(Units.SECONDS)
 	@ConfigItem(keyName = "remindEvery", name = "Remind again every",
-		description = "How often to repeat the warning until you drink. Stops after 5 reminders. Leave at 0 for just one warning", section = generalSection, position = 3)
+		description = "How often to repeat the warning until you drink. Leave at 0 for just one warning. How many times it repeats is in Advanced", section = generalSection, position = 3)
 	default int remindEvery()
 	{
 		return 0;

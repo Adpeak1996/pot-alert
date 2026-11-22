@@ -67,7 +67,8 @@ class PotAlertPanel extends PluginPanel
 		+ CLOSE;
 
 	private static final String TIPS = OPEN
-		+ "&bull; Want repeats? Set <i>Remind again every</i>. It stops after 5. 0 is one warning only<br>"
+		+ "&bull; Want repeats? Set <i>Remind again every</i>. 0 is one warning only. How many times is in <i>Advanced</i><br>"
+		+ "&bull; Don't need this tab? Turn off <i>Show sidebar tab</i> in <i>Advanced</i><br>"
 		+ "&bull; Sound <i>Off</i> is glow only for that pot. <i>Volume</i> 0 mutes everything<br>"
 		+ "&bull; <i>Brighten dark potions</i> (on by default) makes dark pots easier to see<br>"
 		+ "&bull; <i>Highlight pot in inventory</i> (on by default) outlines the pot you need. <i>Outline thickness</i> makes it thinner or bolder<br>"

@@ -71,8 +71,6 @@ public class PotAlertPlugin extends Plugin
 	// Poison varp: negative = immunity. Below -38 is anti-venom, -38 to -1 is antipoison only.
 	private static final int VENOM_VALUE_CUTOFF = -38;
 	private static final int POISON_TICK_LENGTH = 30;
-	/** Repeat reminders stop after this many, so a forgotten pot doesn't nag forever */
-	private static final int MAX_REMINDERS = 5;
 	/** Spec energy (out of 1000) at or below which a surge dose isn't wasted */
 	private static final int SURGE_SPEC_LEVEL = 750;
 	private static final int ANTIFIRE_TICK_LENGTH = 30;
@@ -189,7 +187,7 @@ public class PotAlertPlugin extends Plugin
 		boolean timerSeen;
 		/** Anti-venom or antifire just ran out, warn once */
 		boolean expiryPending;
-		/** Reminders played since the first warning. They stop after MAX_REMINDERS */
+		/** Reminders played since the first warning. They stop at the "Stop after" setting */
 		int reminders;
 		int lastDivineValue;
 		int divineChangeTick;
@@ -243,7 +241,10 @@ public class PotAlertPlugin extends Plugin
 			.priority(8)
 			.panel(panel = new PotAlertPanel(this, configManager))
 			.build();
-		clientToolbar.addNavigation(navButton);
+		if (config.showSidebar())
+		{
+			clientToolbar.addNavigation(navButton);
+		}
 	}
 
 	@Override
@@ -412,9 +413,24 @@ public class PotAlertPlugin extends Plugin
 	@Subscribe
 	public void onConfigChanged(ConfigChanged event)
 	{
-		if (PotAlertConfig.GROUP.equals(event.getGroup()) && event.getKey().endsWith("CustomFile") && panel != null)
+		if (!PotAlertConfig.GROUP.equals(event.getGroup()))
+		{
+			return;
+		}
+		if (event.getKey().endsWith("CustomFile") && panel != null)
 		{
 			SwingUtilities.invokeLater(panel::loadPickers);
+		}
+		else if (event.getKey().equals("showSidebar") && navButton != null)
+		{
+			SwingUtilities.invokeLater(() ->
+			{
+				clientToolbar.removeNavigation(navButton);
+				if (config.showSidebar())
+				{
+					clientToolbar.addNavigation(navButton);
+				}
+			});
 		}
 	}
 
@@ -644,7 +660,7 @@ public class PotAlertPlugin extends Plugin
 				&& (type.getKind() != AlertType.Kind.PRAYER || !config.prayerOnLogin());
 			boolean trigger = (state.armed && needs) || expiry;
 			boolean remind = remindTicks > 0 && needs && state.firedTick >= 0 && tick - state.firedTick >= remindTicks
-				&& state.reminders < MAX_REMINDERS;
+				&& state.reminders < config.reminderCount();
 
 			// With Match my weapon on, a boost for another style waits here until you swap
 			boolean styleOk = holding == Style.ANY || styleFor(type) == Style.ANY || styleFor(type) == holding;
