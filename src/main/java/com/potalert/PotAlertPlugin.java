@@ -147,8 +147,12 @@ public class PotAlertPlugin extends Plugin
 	private final Map<Integer, Integer> lastChunkValue = new HashMap<>();
 	private enum PoisonDrink
 	{
-		UNKNOWN, ANTI_VENOM, ANTIPOISON
+		UNKNOWN, ANTI_VENOM, ANTIPOISON, AMBROSIA
 	}
+
+	/** Ambrosia doses in your inventory last tick, so we can tell when one gets drunk */
+	private int lastAmbrosiaDoses = -1;
+	private int ambrosiaDoses;
 
 	/**
 	 * What you last drank for poison. Kept through world hops on purpose, so the leftover
@@ -497,6 +501,10 @@ public class PotAlertPlugin extends Plugin
 
 		String message = Text.removeTags(event.getMessage());
 		int tick = client.getTickCount();
+		if (message.startsWith("You drink") && message.toLowerCase().contains("ambrosia"))
+		{
+			ambrosiaDrunk();
+		}
 		if (message.startsWith("You drink some of"))
 		{
 			waitingForFirstFight = false;
@@ -616,6 +624,13 @@ public class PotAlertPlugin extends Plugin
 		// After an anti-venom only another anti-venom helps, so a sanfew or antipoison doesn't count
 		venomOnly = lastPoisonDrink == PoisonDrink.ANTI_VENOM && client.getVarpValue(VarPlayerID.POISON) <= 0;
 		Map<AlertType, Integer> pots = findPots();
+
+		// Drinking an ambrosia shows up as one less dose in your inventory
+		if (!banking && lastAmbrosiaDoses > ambrosiaDoses)
+		{
+			ambrosiaDrunk();
+		}
+		lastAmbrosiaDoses = ambrosiaDoses;
 		Style holding = config.matchWeapon() ? currentStyle() : Style.ANY;
 		boolean dropWait = checkStatDrops(tick);
 
@@ -1002,6 +1017,12 @@ public class PotAlertPlugin extends Plugin
 			return -1;
 		}
 
+		if (lastPoisonDrink == PoisonDrink.AMBROSIA)
+		{
+			// Ambrosia's protection comes free with healing up in ToA, so it's not worth a warning
+			return -1;
+		}
+
 		int base = Math.max(0, nextPoisonTick - client.getTickCount());
 		if (value < VENOM_VALUE_CUTOFF)
 		{
@@ -1085,6 +1106,7 @@ public class PotAlertPlugin extends Plugin
 	{
 		Map<AlertType, Integer> found = new EnumMap<>(AlertType.class);
 		divinesCarried.clear();
+		ambrosiaDoses = 0;
 		ItemContainer inv = client.getItemContainer(InventoryID.INV);
 		if (inv == null)
 		{
@@ -1098,6 +1120,10 @@ public class PotAlertPlugin extends Plugin
 				continue;
 			}
 			String name = client.getItemDefinition(item.getId()).getName().toLowerCase();
+			if (name.startsWith("ambrosia"))
+			{
+				ambrosiaDoses += doses(name);
+			}
 			for (AlertType type : AlertType.values())
 			{
 				if (isPotFor(type, name))
@@ -1111,6 +1137,40 @@ public class PotAlertPlugin extends Plugin
 			}
 		}
 		return found;
+	}
+
+	/**
+	 * You just drank an ambrosia. Its venom and poison protection gets ignored, so drop any
+	 * countdown we'd started for it without warning that it "ran out".
+	 */
+	private void ambrosiaDrunk()
+	{
+		lastPoisonDrink = PoisonDrink.AMBROSIA;
+		AlertState poison = states.get(AlertType.POISON);
+		if (poison != null)
+		{
+			poison.running = false;
+			poison.expiryPending = false;
+		}
+	}
+
+	/** Doses left from a name like "ambrosia (2)". Counts as 1 if there's no number */
+	private static int doses(String name)
+	{
+		int open = name.lastIndexOf('(');
+		int close = name.lastIndexOf(')');
+		if (open >= 0 && close > open + 1)
+		{
+			try
+			{
+				return Integer.parseInt(name.substring(open + 1, close).trim());
+			}
+			catch (NumberFormatException e)
+			{
+				return 1;
+			}
+		}
+		return 1;
 	}
 
 	private boolean isPotFor(AlertType type, String name)

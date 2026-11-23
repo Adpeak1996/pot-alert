@@ -21,7 +21,7 @@ When a pot is about to run out, your screen edges glow in that pot's color and i
 - Imbued and saturated heart: warns when it's ready and your magic is low.
 - Surge potion: warns when the cooldown is over and your spec is 75% or lower.
 
-Anti-venom and antifire also warn once when they actually run out, even if you're out of pots, so you know to tele. It won't bug you about anti-venom's leftover antipoison part.
+Anti-venom and antifire also warn once when they actually run out, even if you're out of pots, so you know to tele. It won't bug you about anti-venom's leftover antipoison part, or the protection you get from ambrosia in ToA.
 
 ### Settings worth knowing
 
