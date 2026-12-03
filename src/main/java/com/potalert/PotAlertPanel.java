@@ -71,7 +71,7 @@ class PotAlertPanel extends PluginPanel
 		+ "&bull; Don't need this tab? Turn off <i>Show sidebar tab</i> in <i>Advanced</i><br>"
 		+ "&bull; Sound <i>Off</i> is glow only for that pot. <i>Volume</i> 0 mutes everything<br>"
 		+ "&bull; <i>Brighten dark potions</i> (on by default) makes dark pots easier to see<br>"
-		+ "&bull; <i>Highlight pot in inventory</i> (on by default) outlines the pot you need. <i>Outline thickness</i> makes it thinner or bolder<br>"
+		+ "&bull; Don't want the screen glow or the inventory outline? Both can be turned off in <i>Advanced</i><br>"
 		+ "&bull; After a brew or nectar, boosts wait a few seconds so you can repot. Change it in <i>Advanced</i><br>"
 		+ "&bull; <i>Match my weapon</i> (off by default) only warns for the style you're using<br>"
 		+ "&bull; Skilling pots still warn with <i>Only in combat</i> on<br>"

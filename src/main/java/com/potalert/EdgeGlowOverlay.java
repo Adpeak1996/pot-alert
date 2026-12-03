@@ -32,6 +32,11 @@ class EdgeGlowOverlay extends Overlay
 	@Override
 	public Dimension render(Graphics2D g)
 	{
+		if (!config.showGlow())
+		{
+			return null;
+		}
+
 		List<Color> colors = plugin.getDisplayColors();
 		if (colors.isEmpty())
 		{

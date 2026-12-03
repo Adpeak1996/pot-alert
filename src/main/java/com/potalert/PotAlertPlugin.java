@@ -1026,6 +1026,12 @@ public class PotAlertPlugin extends Plugin
 		int base = Math.max(0, nextPoisonTick - client.getTickCount());
 		if (value < VENOM_VALUE_CUTOFF)
 		{
+			if (lastPoisonDrink == PoisonDrink.ANTIPOISON)
+			{
+				// Antidote++ gives a little venom protection too, but it's drunk for poison,
+				// so count all of it as poison protection
+				return base + Math.abs((value + 1) * POISON_TICK_LENGTH);
+			}
 			// Still in the venom part, so this is an anti-venom
 			lastPoisonDrink = PoisonDrink.ANTI_VENOM;
 			return base + Math.abs((value + 1 - VENOM_VALUE_CUTOFF) * POISON_TICK_LENGTH);

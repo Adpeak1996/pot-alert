@@ -146,8 +146,15 @@ public interface PotAlertConfig extends Config
 		return 1500;
 	}
 
+	@ConfigItem(keyName = "showGlow", name = "Show screen glow",
+		description = "Glow the edge of your screen when it's time to drink. Turn off for just the sound and inventory outline", section = advancedSection, position = 6)
+	default boolean showGlow()
+	{
+		return true;
+	}
+
 	@ConfigItem(keyName = "highlightInventory", name = "Highlight pot in inventory",
-		description = "Outlines the pot you need in your inventory, in the same color, while the glow is up", section = glowSection, position = 4)
+		description = "Outlines the pot you need in your inventory, in the same color, while the alert is up", section = advancedSection, position = 7)
 	default boolean highlightInventory()
 	{
 		return true;
@@ -155,7 +162,7 @@ public interface PotAlertConfig extends Config
 
 	@Range(min = 1, max = 3)
 	@ConfigItem(keyName = "outlineThickness", name = "Outline thickness",
-		description = "How thick the inventory outline is. 1 is thin, 3 is extra bold", section = glowSection, position = 5)
+		description = "How thick the inventory outline is. 1 is thin, 3 is extra bold", section = advancedSection, position = 8)
 	default int outlineThickness()
 	{
 		return 2;

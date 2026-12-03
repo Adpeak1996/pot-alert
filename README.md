@@ -29,7 +29,7 @@ Anti-venom and antifire also warn once when they actually run out, even if you'r
 - Wait after big stat drop (in Advanced, 6 seconds by default): after a brew or nectar knocks your boosts down, it gives you a few seconds to repot before warning. 0 turns it off.
 - Match my weapon (off by default): combat boosts only warn for the style you're using. The rest wait until you swap.
 - Brighten dark potions (on by default): makes dark pots like anti-venom and overload easier to see.
-- Highlight pot in inventory (on by default): outlines the pot you need. Outline thickness goes from 1 (thin) to 3 (extra bold).
+- Show screen glow and Highlight pot in inventory (in Advanced): turn either one off if you only want the other, or just the sound. Outline thickness goes from 1 (thin) to 3 (extra bold).
 - Only in combat: only warns while you're fighting. Skilling pots still warn.
 - Every pot has its own sound, like a snake hiss for anti-venom and dragon breath for antifire. You can pick a different one, use your own .wav, or turn it off for glow only. Volume 0 mutes everything.
 - The glow uses the pot's actual color, or you can pick your own. Right-click Color and pick Reset to go back.
