@@ -425,6 +425,11 @@ public class PotAlertPlugin extends Plugin
 		{
 			SwingUtilities.invokeLater(panel::loadPickers);
 		}
+		else if (panel != null && (event.getKey().equals("showGlow") || event.getKey().equals("highlightInventory")
+			|| event.getKey().equals("onlyInCombat") || event.getKey().equals("volume")))
+		{
+			SwingUtilities.invokeLater(panel::loadQuick);
+		}
 		else if (event.getKey().equals("showSidebar") && navButton != null)
 		{
 			SwingUtilities.invokeLater(() ->

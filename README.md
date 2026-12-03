@@ -34,6 +34,6 @@ Anti-venom and antifire also warn once when they actually run out, even if you'r
 - Every pot has its own sound, like a snake hiss for anti-venom and dragon breath for antifire. You can pick a different one, use your own .wav, or turn it off for glow only. Volume 0 mutes everything.
 - The glow uses the pot's actual color, or you can pick your own. Right-click Color and pick Reset to go back.
 
-There's also a Pot Alert tab in the sidebar where you can test any pot's warning and add your own sounds. You can hide it with Show sidebar tab in Advanced.
+There's also a Pot Alert tab in the sidebar where you can test any pot's warning and add your own sounds. It also has quick toggles for the screen glow, inventory outline, only in combat and volume. You can hide it with Show sidebar tab in Advanced.
 
 Found a bug or have an idea? Hit Report an issue at the top of this page.

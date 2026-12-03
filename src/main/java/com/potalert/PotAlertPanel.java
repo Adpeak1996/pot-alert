@@ -22,6 +22,8 @@ import javax.swing.DefaultListCellRenderer;
 import javax.swing.JList;
 import javax.swing.Scrollable;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JSlider;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -71,7 +73,7 @@ class PotAlertPanel extends PluginPanel
 		+ "&bull; Don't need this tab? Turn off <i>Show sidebar tab</i> in <i>Advanced</i><br>"
 		+ "&bull; Sound <i>Off</i> is glow only for that pot. <i>Volume</i> 0 mutes everything<br>"
 		+ "&bull; <i>Brighten dark potions</i> (on by default) makes dark pots easier to see<br>"
-		+ "&bull; Don't want the screen glow or the inventory outline? Both can be turned off in <i>Advanced</i><br>"
+		+ "&bull; <i>Quick settings</i> up top change the same settings as the RuneLite settings page<br>"
 		+ "&bull; After a brew or nectar, boosts wait a few seconds so you can repot. Change it in <i>Advanced</i><br>"
 		+ "&bull; <i>Match my weapon</i> (off by default) only warns for the style you're using<br>"
 		+ "&bull; Skilling pots still warn with <i>Only in combat</i> on<br>"
@@ -86,6 +88,12 @@ class PotAlertPanel extends PluginPanel
 	private final ConfigManager configManager;
 	private final Map<AlertType, JComboBox<String>> pickers = new EnumMap<>(AlertType.class);
 	private boolean loading;
+	private final JCheckBox glowBox = checkBox("Screen glow");
+	private final JCheckBox outlineBox = checkBox("Inventory outline");
+	private final JCheckBox combatBox = checkBox("Only in combat");
+	private final JSlider volumeSlider = new JSlider(0, 100, 50);
+	private final JLabel volumeLabel = new JLabel();
+	private boolean loadingQuick;
 
 	PotAlertPanel(PotAlertPlugin plugin, ConfigManager configManager)
 	{
@@ -120,6 +128,27 @@ class PotAlertPanel extends PluginPanel
 		testRow.add(testPicker, BorderLayout.CENTER);
 		testRow.add(test, BorderLayout.EAST);
 		testBody.add(left(testRow));
+
+		JPanel quickBody = section(content, "Quick settings", true);
+		glowBox.addActionListener(e -> setQuick("showGlow", glowBox.isSelected()));
+		outlineBox.addActionListener(e -> setQuick("highlightInventory", outlineBox.isSelected()));
+		combatBox.addActionListener(e -> setQuick("onlyInCombat", combatBox.isSelected()));
+		quickBody.add(left(glowBox));
+		quickBody.add(left(outlineBox));
+		quickBody.add(left(combatBox));
+		quickBody.add(smallGap());
+		volumeSlider.setOpaque(false);
+		volumeSlider.setFocusable(false);
+		volumeSlider.addChangeListener(e ->
+		{
+			volumeLabel.setText("Volume: " + volumeSlider.getValue() + "%");
+			if (!loadingQuick && !volumeSlider.getValueIsAdjusting())
+			{
+				setQuick("volume", volumeSlider.getValue());
+			}
+		});
+		quickBody.add(left(volumeLabel));
+		quickBody.add(left(volumeSlider));
 
 		section(content, "How it works", true).add(left(new JLabel(HOW)));
 		section(content, "When it warns", false).add(left(new JLabel(WARNS)));
@@ -175,12 +204,34 @@ class PotAlertPanel extends PluginPanel
 		add(scroll, BorderLayout.CENTER);
 
 		loadPickers();
+		loadQuick();
 	}
 
 	@Override
 	public void onActivate()
 	{
 		loadPickers();
+		loadQuick();
+	}
+
+	void loadQuick()
+	{
+		loadingQuick = true;
+		PotAlertConfig config = plugin.getConfig();
+		glowBox.setSelected(config.showGlow());
+		outlineBox.setSelected(config.highlightInventory());
+		combatBox.setSelected(config.onlyInCombat());
+		volumeSlider.setValue(config.volume());
+		volumeLabel.setText("Volume: " + config.volume() + "%");
+		loadingQuick = false;
+	}
+
+	private void setQuick(String key, Object value)
+	{
+		if (!loadingQuick)
+		{
+			configManager.setConfiguration(PotAlertConfig.GROUP, key, value);
+		}
 	}
 
 	void loadPickers()
@@ -233,6 +284,7 @@ class PotAlertPanel extends PluginPanel
 		{
 			configManager.setDefaultConfiguration(plugin.getConfig(), true);
 			loadPickers();
+			loadQuick();
 		}
 	}
 
@@ -344,6 +396,14 @@ class PotAlertPanel extends PluginPanel
 			return names;
 		}
 		return names;
+	}
+
+	private static JCheckBox checkBox(String text)
+	{
+		JCheckBox box = new JCheckBox(text);
+		box.setOpaque(false);
+		box.setFocusable(false);
+		return box;
 	}
 
 	private static JButton button(String text)
