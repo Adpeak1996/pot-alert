@@ -899,11 +899,6 @@ public class PotAlertPlugin extends Plugin
 	private Style currentStyle()
 	{
 		int weaponType = client.getVarbitValue(VarbitID.COMBAT_WEAPON_CATEGORY);
-		// Powered staves (trident, sang, shadow) always attack with magic, whatever the style says
-		if (weaponType == 23 || weaponType == 24)
-		{
-			return Style.MAGIC;
-		}
 		int index = client.getVarpValue(VarPlayerID.COM_MODE);
 		if (index == 4)
 		{
@@ -922,21 +917,54 @@ public class PotAlertPlugin extends Plugin
 		{
 			return Style.ANY;
 		}
-		StructComposition struct = client.getStructComposition(structs[index]);
-		String name = struct == null ? null : struct.getStringValue(ParamID.ATTACK_STYLE_NAME);
+
+		// Look at all the weapon's styles first. A bow has Ranging styles, while a powered staff
+		// only has Accurate and Longrange, and a powered wand only has casting styles
+		String[] names = new String[structs.length];
+		boolean hasRanging = false;
+		boolean hasLongrange = false;
+		boolean hasCasting = false;
+		boolean hasMelee = false;
+		for (int i = 0; i < structs.length; i++)
+		{
+			StructComposition struct = client.getStructComposition(structs[i]);
+			String n = struct == null ? null : struct.getStringValue(ParamID.ATTACK_STYLE_NAME);
+			names[i] = n == null ? null : n.toLowerCase();
+			if ("ranging".equals(names[i]))
+			{
+				hasRanging = true;
+			}
+			else if ("longrange".equals(names[i]))
+			{
+				hasLongrange = true;
+			}
+			else if ("casting".equals(names[i]))
+			{
+				hasCasting = true;
+			}
+			else if ("aggressive".equals(names[i]) || "controlled".equals(names[i]))
+			{
+				hasMelee = true;
+			}
+		}
+
+		String name = names[index];
 		if (name == null)
 		{
 			return Style.ANY;
 		}
-		switch (name.toLowerCase())
+		switch (name)
 		{
 			case "ranging":
-			case "longrange":
 				return Style.RANGED;
+			case "longrange":
+				return hasRanging ? Style.RANGED : Style.MAGIC;
 			case "casting":
 				return Style.MAGIC;
+			case "accurate":
+				return hasLongrange && !hasRanging ? Style.MAGIC : Style.MELEE;
 			case "defensive":
-				return index == 5 ? Style.MAGIC : Style.MELEE;
+				return index == 5 || (hasCasting && !hasMelee) ? Style.MAGIC : Style.MELEE;
 			case "other":
 				return Style.ANY;
 			default:
