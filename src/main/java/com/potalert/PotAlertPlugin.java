@@ -709,8 +709,9 @@ public class PotAlertPlugin extends Plugin
 				}
 			}
 
+			// An expiry glow stops as soon as you drink again and the timer is back
 			boolean glowing = state.firedTick >= 0 && tick - state.firedTick < glowTicks
-				&& (needs || state.firedForExpiry);
+				&& (needs || (state.firedForExpiry && !state.running));
 			if (glowing && glowingPots.add(potId))
 			{
 				int colorId = type == AlertType.PRAYER ? type.getSampleItemId() : potId;
@@ -778,8 +779,10 @@ public class PotAlertPlugin extends Plugin
 				int points = client.getVarbitValue(VarbitID.NZONE_ABSORB_POTION_EFFECTS);
 				if (points == 0)
 				{
-					// Outside NMZ, or a fresh dream. Stay quiet until you've drunk above the threshold
+					// Outside NMZ, or a fresh dream. Stay quiet until you've drunk above the threshold,
+					// and drop the last warning so its reminders don't keep going after you leave
 					state.armed = false;
+					state.firedTick = -1;
 					return true;
 				}
 				return points <= config.absorptionThreshold();
