@@ -1221,6 +1221,16 @@ public class PotAlertPlugin extends Plugin
 		{
 			return false;
 		}
+		if (name.startsWith("moonlight potion"))
+		{
+			switch (type)
+			{
+				case PRAYER: return config.moonlightPrayer();
+				case COMBAT: return config.moonlightCombat();
+				case DEFENCE: return config.moonlightDefence();
+				default: return false;
+			}
+		}
 		return type != AlertType.POISON || !venomOnly || name.contains("anti-venom");
 	}
 

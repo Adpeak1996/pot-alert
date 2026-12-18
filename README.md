@@ -16,7 +16,8 @@ When a pot is about to run out, your screen edges glow in that pot's color and i
 - Combat boosts: attack, strength, defence, super combat, ranging, bastion, magic, battlemage, zamorak brew and armadyl brew, including divines, mixes and raid versions. Warns at your Resip at level. Divines warn before they run out if you have another divine, or right when they run out if you only have regular pots, so you don't waste a dose.
 - Skilling boosts: fishing, hunter and agility. Warns at your Resip at level.
 - Timed pots: overload, smelling salts, anti-venom, antifire, prayer regen, prayer enhance, liquid adrenaline, menaphite remedy, stamina and goading. Warns before they run out.
-- Prayer: prayer pots, super restores, sanfew, revitalisation, tears of elidinis and blessed crystal scarabs. Warns at your Alert at prayer.
+- Prayer: prayer pots, super restores, sanfew, revitalisation, tears of elidinis, blessed crystal scarabs, moonlight potions and moonlight moths. Warns at your Alert at prayer.
+- Moonlight potions count as a prayer pot by default. The Moonlight section lets them count for super combat and defence too.
 - Absorption: warns at your Alert at absorption. It only starts watching once you've drunk above that, so starting a dream won't set it off.
 - Imbued and saturated heart: warns when it's ready and your magic is low.
 - Surge potion: warns when the cooldown is over and your spec is 75% or lower.

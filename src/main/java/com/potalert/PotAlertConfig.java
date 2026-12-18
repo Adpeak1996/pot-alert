@@ -1017,4 +1017,28 @@ public interface PotAlertConfig extends Config
 	{
 		return "";
 	}
+
+	@ConfigSection(name = "Moonlight", description = "Moonlight potions at the Moons of Peril. They boost attack, strength and defence and restore prayer, so pick what they count for", position = 29, closedByDefault = true)
+	String moonlightSection = "moonlight";
+
+	@ConfigItem(keyName = "moonlightPrayer", name = "Use for prayer",
+		description = "Moonlight potions count as a prayer pot. Uses your Prayer settings", section = moonlightSection, position = 0)
+	default boolean moonlightPrayer()
+	{
+		return true;
+	}
+
+	@ConfigItem(keyName = "moonlightCombat", name = "Use for super combat",
+		description = "Moonlight potions count as a super combat pot. Uses your Super combat settings", section = moonlightSection, position = 1)
+	default boolean moonlightCombat()
+	{
+		return false;
+	}
+
+	@ConfigItem(keyName = "moonlightDefence", name = "Use for defence",
+		description = "Moonlight potions count as a defence pot. Uses your Defence settings", section = moonlightSection, position = 2)
+	default boolean moonlightDefence()
+	{
+		return false;
+	}
 }

@@ -19,11 +19,11 @@ public enum AlertType
 
 	DEFENCE("defence", "Defence", Kind.BOOST, new Skill[]{Skill.DEFENCE}, new Color(0xD4A93A), AlertSound.DRINK,
 		ItemID._4DOSE2DEFENSE, new int[]{VarbitID.DIVINEDEFENCE_POTION_TIME},
-		"super defence", "defence potion", "super def. mix", "defence mix"),
+		"super defence", "defence potion", "super def. mix", "defence mix", "moonlight potion"),
 
 	COMBAT("combat", "Super combat", Kind.BOOST, new Skill[]{Skill.ATTACK, Skill.STRENGTH}, new Color(0x1F6B2E), AlertSound.DRINK,
 		ItemID._4DOSE2COMBAT, new int[]{VarbitID.DIVINECOMBAT_POTION_TIME},
-		"super combat", "combat potion", "combat mix", "elder (", "elder potion"),
+		"super combat", "combat potion", "combat mix", "elder (", "elder potion", "moonlight potion"),
 
 	RANGED("ranged", "Ranging", Kind.BOOST, new Skill[]{Skill.RANGED}, new Color(0x2E8FB8), AlertSound.DRINK,
 		ItemID._4DOSERANGERSPOTION, new int[]{VarbitID.DIVINERANGE_POTION_TIME},
@@ -111,7 +111,7 @@ public enum AlertType
 
 	PRAYER("prayer", "Prayer", Kind.PRAYER, new Skill[]{Skill.PRAYER}, new Color(0x2FC4A8), AlertSound.PRAYER_DRAINED,
 		ItemID._4DOSEPRAYERRESTORE, new int[0],
-		"prayer potion", "prayer mix", "super restore", "sanfew", "revitalisation (", "revitalisation potion", "tears of elidinis", "blessed crystal scarab", "egniol");
+		"prayer potion", "prayer mix", "super restore", "sanfew", "revitalisation (", "revitalisation potion", "tears of elidinis", "blessed crystal scarab", "egniol", "moonlight potion", "moonlight moth");
 
 	enum Kind
 	{
