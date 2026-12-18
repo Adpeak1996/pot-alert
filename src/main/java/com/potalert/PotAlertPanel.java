@@ -77,7 +77,8 @@ class PotAlertPanel extends PluginPanel
 		+ "&bull; After a brew or nectar, boosts wait a few seconds so you can repot. Change it in <i>Advanced</i><br>"
 		+ "&bull; <i>Match my weapon</i> (off by default) only warns for the style you're using<br>"
 		+ "&bull; Skilling pots still warn with <i>Only in combat</i> on<br>"
-		+ "&bull; Raid pots count as their normal versions"
+		+ "&bull; Raid pots count as their normal versions<br>"
+		+ "&bull; Moonlight potions count for prayer. Turn on super combat or defence in the <i>Moonlight</i> section"
 		+ CLOSE;
 
 	private static final String CUSTOM_HELP = OPEN
